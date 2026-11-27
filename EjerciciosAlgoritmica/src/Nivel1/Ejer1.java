@@ -14,48 +14,44 @@ pedirlo. */
 
 	public static void main(String[] args) throws IOException{
 		
-		int valorNumerico = pedirNum();
-		
-		System.out.println("Numeros del 1 al " + valorNumerico + ": \n" + bucleNumeros());
+		bucleNumeros();
 
 	}
 	
 	//Metodo para mostrar el bucle de 1 hasta el numero que ponga
-	private static String bucleNumeros() {
+	private static void bucleNumeros() throws IOException {
 		
+		int finBucle = pedirNum();
 		
+		for (int i = 1; i < finBucle + 1; i++) {
+			System.out.println("Numero " + i);
+		}
 		
-		return null;
 	}
 
 	//Metodo para pedir numero
 	public static int pedirNum() throws IOException{
 		int numero = 0;
-		
-		System.out.print("Dime un numero: ");
-		numero = Integer.parseInt(entrada.readLine());
-		
-		return numero;
-	}
-	
-	//Metodo para comprobar si el numero es valido
-	public static boolean comprobarNum(int n) {
-		
 		boolean valido = false;
 		
 		while (!valido) {
 			try {
-				if (n > 0) {
+				
+				System.out.print("Dime un numero: ");
+				numero = Integer.parseInt(entrada.readLine());
+				
+				if (numero > 0) {
 					valido = true;
 				}else {
-					System.out.println("ERROR: no se pueden introducir valores numeros");
+					System.out.println("ERROR: no se pueden introducir valores negativos");
 				}
 			} catch (NumberFormatException e) {
 				System.out.println("ERROR: introduce un valor numerico");
 			}
 		}
 		
-		return valido;
+		return numero;
 	}
+	
 
 }

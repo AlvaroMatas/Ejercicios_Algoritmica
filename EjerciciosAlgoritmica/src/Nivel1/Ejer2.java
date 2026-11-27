@@ -26,7 +26,7 @@ public class Ejer2 {
 		int numeroAMultiplicar = pedirNum();
 
 		for (int i = 0; i <= finMultiplicar; i++) {
-			System.out.println(numeroAMultiplicar + " x " + i + " = " + numeroAMultiplicar * i);
+			System.out.println(numeroAMultiplicar + " x " + i + " = " + numeroAMultiplicar * i); //Hacemos la operacion
 		}
 
 	}

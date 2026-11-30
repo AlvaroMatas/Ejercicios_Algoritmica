@@ -14,13 +14,24 @@ public class Ejer4 {
 	}
 	
 	//metodo para pedir una contraseña
-	public static String pedirContraseña() throws IOException {
+	public static String pedirContrasenya() throws IOException {
 		System.out.print("Contraseña: ");
-		String contraseña = entrada.readLine();
+		String contrasenya = entrada.readLine();
 		
-		return contraseña;
+		return contrasenya;
 	}
 	
+	//Metodo para guardar la contraseña
+	public static String contrasenya() throws IOException {
+		String contrasenya = pedirContrasenya();
+		
+		return contrasenya;
+	}
+	
+	//Metodo para iniciar sesion y comprobar la contraseña
+	public static void iniciarSesion() throws IOException {
+		
+	}
 	
 
 }

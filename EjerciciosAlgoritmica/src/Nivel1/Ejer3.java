@@ -53,17 +53,21 @@ constante al principio). El usuario intenta adivinarlo y recibe pistas de “may
 		int numeroSecreto = numeroSecreto();
 		//int numeroSecreto = 21;
 		boolean acertado = false;
+		int intentos = 1;
 		
 		while (!acertado) {
 			if (numeroUsuario == numeroSecreto) {
 				System.out.println("Numero acertado, el numero " + numeroUsuario + " es el numero secreto");
+				System.out.println("Acertado en " + intentos + " intentos");
 				acertado = true;
 			}else if (numeroUsuario > numeroSecreto) {
 				System.out.println("Tu numero es mayor al numero secreto");
 				numeroUsuario = pedirNum();
+				intentos++;
 			}else {
 				System.out.println("Tu numero es menor al numero secreto");
 				numeroUsuario = pedirNum();
+				intentos++;
 			}
 		}
 	}

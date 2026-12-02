@@ -29,18 +29,27 @@ public class Ejer4 {
 
 	// Metodo para iniciar sesion y comprobar la contraseña
 	public static void iniciarSesion() throws IOException {
+		System.out.println("Introduce tu nueva contraseña: ");
 		String contrasenyaGuardada = contrasenya();
+		
+		System.out.println("Ingrese la contraseña para entrar (Tienes 3 intentos): ");
 		String contrasenyaLogIn = pedirContrasenya();
 		boolean acertada = false;
 		int intentos = 3;
 
-		while (!acertada) {
-			for (int i = 0; i < intentos && !acertada; i++) {
-				if (contrasenyaLogIn == contrasenyaGuardada) {
-					System.out.println("Contraseña correcta");
-					acertada = true;
-				}else {
-					System.out.println("Contraseña incorrecta, te quedan " + (intentos - i) + " intentos");
+		while (!acertada && intentos != 1) {
+			if (contrasenyaLogIn.equals(contrasenyaGuardada)) {
+				System.out.println("Contraseña correcta");
+				acertada = true;
+			}else {
+				for (int i = 0; i < intentos; i++) {
+					intentos -= 1;
+					System.out.println("Contraseña incorrecta, te quedan " + (intentos) + " intentos");
+					contrasenyaLogIn = pedirContrasenya();
+				}
+				
+				if (intentos == 1) {
+					System.out.println("Te has quedado sin intentos");
 				}
 			}
 		}

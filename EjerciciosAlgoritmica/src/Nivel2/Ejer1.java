@@ -8,11 +8,12 @@ public class Ejer1 {
 	
 	static BufferedReader entrada = new BufferedReader(new InputStreamReader(System.in));
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		/*  Análisis de cifras Pide un número entero positivo y muestra cuántas cifras tiene, la 
 suma de sus cifras y cuál es la mayor. Ejemplo: para 4825, tiene 4 cifras, su suma es 19 
 y la mayor es 8. */
 
+		separarNumero();
 		
 	}
 	
@@ -24,7 +25,7 @@ y la mayor es 8. */
 		while (!valido) {
 			try {
 
-				System.out.print("Dime el numero que piensas que es: ");
+				System.out.print("Dime tu numero: ");
 				numero = Integer.parseInt(entrada.readLine());
 
 				if (numero >= 0) {
@@ -39,5 +40,32 @@ y la mayor es 8. */
 
 		return numero;
 	}
+	
+	//Metodo para separar el numero y decir el mayor, las cifras que tiene y la suma de sus cifras
+	public static void separarNumero() throws IOException {
+		int numero = pedirNum();
+		
+		int copia = numero;
+		int cifras = 0;
+		int sumaCifras = 0;
+		int mayor = 0;
+		
+		while (copia > 0) {
+			int cifra = copia % 10;
+			cifras++;
+			sumaCifras += cifra;
+			
+			if (mayor < cifra) {
+				mayor = cifra;
+			}
+			
+			copia = copia / 10;
+		}
+		
+		System.out.println("El numero tiene " + cifras + " cifras");
+		System.out.println("El numero mayor es el " + mayor);
+		System.out.println("La suma de sus cifras es " + sumaCifras);
+	}
+	
 
 }

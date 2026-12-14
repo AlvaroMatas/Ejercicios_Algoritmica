@@ -110,8 +110,33 @@ public class Ejer4 {
 	}
 
 	//Metodo para retirar dinero
-	private static void retirarDinero() {
+	private static void retirarDinero() throws IOException{
+		System.out.println();
+		System.out.println("*****Vas a retirar dinero*****");
+		System.out.print("Cantidad a retirar: ");
+		int retiro = Integer.parseInt(entrada.readLine());
+		boolean valido = false;
 		
+		while (!valido) {
+			try {
+				if (retiro <= saldo) {
+					valido = true;
+				}else {
+					System.out.println("ERROR: no puedes retirar mas dinero del que tienes, tienes [" + saldo + "€]");
+					System.out.print("Vuelve a introducir la cantidad a retirar: ");
+					retiro = Integer.parseInt(entrada.readLine());
+				}
+			} catch (NumberFormatException e) {
+				System.out.println("ERROR: tienes que introducir un valor numérico");
+				System.out.print("Vuelve a introducir la cantidad a retirar: ");
+				retiro = Integer.parseInt(entrada.readLine());
+			}
+		}
+		
+		saldo -= retiro;
+		
+		System.out.println(retiro + "€ retirados correctamente");
+		System.out.println();
 		
 	}
 

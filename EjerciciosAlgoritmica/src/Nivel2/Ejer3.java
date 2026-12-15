@@ -55,7 +55,7 @@ segundo valor más alto distinto del mayor. Ejemplo: 8, 3, 8, 5, 0 → segundo m
 				segundoMayor = mayor;
 				mayor = num;
 			}else if (num > segundoMayor && num != mayor) {
-				segundoMayor = num;
+				segundoMayor = num; 
 			}
 		} while (num != 0);
 		

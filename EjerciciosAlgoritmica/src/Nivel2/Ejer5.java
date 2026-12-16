@@ -22,7 +22,6 @@ de que no se haya introducido ninguna nota válida.
 	public static void pedirNotas() throws IOException {
 		
 		double nota = 0;
-		boolean valida = false;
 		double media = 0;
 		int personasAprobadas = 0;
 		int totalNotas = 0;
@@ -36,16 +35,33 @@ de que no se haya introducido ninguna nota válida.
 				System.out.print("Nota: ");
 				nota = Integer.parseInt(entrada.readLine().replace( ',', '.'));
 				
-				if (nota > 10 && nota < 0) {
-					System.out.println("ERROR: la nota tiene que ser entre 0 y 10");
-				}else {
+				
+				if (nota >= 0 && nota <= 10) {
+					
 					totalNotas++;
 					sumaNotas += nota;
 					
 					media = sumaNotas/totalNotas;
 					
+					if (nota >= 5) {
+						personasAprobadas++;
+					}
+					
+					if (nota > notaMasAlta) {
+						notaMasAlta = nota;
+					}
+					
+				}else if(nota != -1){
+					System.out.println("ERROR: la nota tiene que ser entre 0 y 10");
 					
 				}
+				
+				System.out.println();
+				System.out.printf("Media de las notas: %.2f", media);
+				System.out.println();
+				System.out.println("Total de personas aprobadas: " + personasAprobadas);
+				System.out.println("Nota mas alta: " + notaMasAlta);
+				
 			} catch (NumberFormatException e) {
 				System.out.println("ERROR: debes introducir un valor numérico");
 			}
